@@ -54,3 +54,24 @@ for photons in (4,6):
         values.append(round(float(c),7))
     assert abs(kappa*m-values[0])<1.e-7
     print("photon levels",photons,"cusp coefficients",values)
+
+# Local contact obstruction only. Symmetric trial germ at fixed center u:
+# psi=exp(i*ell*u)*(1+m*g*abs(r)/2+c*r^2).
+# Compute the jump of d_r(Y psi) by opposed one-sided differences.
+m,g,k,u,ell=1.7,.8,1.3,.21,.43
+psi0=np.exp(1j*ell*u)
+def Ypsi(r):
+    a,b=u+r/2,u-r/2
+    fa,fb=-k*np.sin(k*a),-k*np.sin(k*b)
+    cc=-.5*k*k*(np.cos(k*a)+np.cos(k*b))
+    psi=psi0*(1+m*g*abs(r)/2+.3*r*r)
+    dr=psi0*(m*g*np.sign(r)/2+.6*r)
+    return -1j/m*(.5*(fa+fb)*1j*ell*psi+(fa-fb)*dr+cc*psi)
+target=g*k*k/m*np.cos(k*u)*psi0
+def singular(h):
+    defect=(Ypsi(h)+Ypsi(-h)-2*Ypsi(0))/h-m*g*Ypsi(0)
+    return -1j/m*defect
+h=1.e-4
+value=2*singular(h/2)-singular(h)
+assert abs(value-target)<1.e-7 and abs(value)>.1
+print("absolute contact delta coefficient (local test) %.6f"%abs(value))

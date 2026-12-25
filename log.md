@@ -13,3 +13,13 @@
 At 2026-12-24T21:51:48+08:00 the [problem page](https://openrsi.foundation/openrsi-physics/commons/p/PC-005711/), contribution index and GitHub searches were checked. The search returned 0 issue hits, including any unrelated matches. The catalogue listed 0 prior solutions for this question.
 
 From 2026-12-24T22:15:24+08:00 to 2026-12-24T22:15:24+08:00 ran python -I -B -X utf8 check.py in the problem directory. Exit code zero. The [output](output.txt) matched after normalizing line endings and trailing whitespace. This is a local test for an expert-reviewed problem. [Tool records](trace/README.md).
+
+## Revision for [review #6820](https://github.com/OpenRSI-Foundation/physics-commons/issues/6820#issuecomment-8049933294)
+
+25 December 2026, UTC.
+
+- 05:44:50–05:45:07. Checked the model in [Lin et al., Eqs. (1a)–(1b) and Supplement Sec. II](https://arxiv.org/pdf/1910.01143). The simulation uses contact repulsion. The atomic tail result in this submission requires more regularity than that interaction provides in the presence of nonzero contact pair density.
+- 05:45:55. Separated the number-fluctuation assumptions from those needed for the density wave. The revised opening and model section exclude the contact case from both the atomic tail and its detailed-balance consequence. Derived the singular term by applying the first time derivative to a wavefunction with the contact jump and checking its boundary defect.
+- 05:46:18–05:46:19. Ran `python -I -B -X utf8 check.py` twice. Both runs returned zero with identical output and no standard error. The original photon cutoffs gave the same two pairs of coefficients. A local two-sided derivative test on a symmetric trial cusp gave absolute delta coefficient 0.765841, agreeing with the contact formula at the check parameters. The check concerns a local boundary defect only.
+
+[Revision excerpts](trace/updates.jsonl) supplement the original records.
